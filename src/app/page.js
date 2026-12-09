@@ -8,6 +8,7 @@ import Reviews from "../components/Reviews";
 import Booking from "../components/Booking";
 import Footer from "../components/Footer";
 import WhatsAppButton from "../components/WhatsAppButton";
+import ChristmasTheme from "../components/ChristmasTheme";
 import { siteUrl, siteName, siteDescription } from "../lib/site";
 
 // Structured data so Google can show the business (hours, phone, location)
@@ -29,15 +30,17 @@ const jsonLd = {
       telephone: "+94742417308",
       address: {
         "@type": "PostalAddress",
+        streetAddress: "Piyaputhu Niwasa, Hettigewaththa, Palalla Road",
         addressLocality: "Weligama",
+        postalCode: "81700",
         addressCountry: "LK",
       },
       openingHoursSpecification: [
         {
           "@type": "OpeningHoursSpecification",
           dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
-          opens: "08:00",
-          closes: "22:00",
+          opens: "09:00",
+          closes: "23:00",
         },
       ],
     },
@@ -91,6 +94,9 @@ export default function Home() {
 
       {/* 4. Floating WhatsApp shortcut */}
       <WhatsAppButton />
+
+      {/* 5. Seasonal: snow, lights and greeting, 1–25 December only */}
+      <ChristmasTheme />
     </div>
   );
 }
