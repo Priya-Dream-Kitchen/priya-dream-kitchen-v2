@@ -290,3 +290,35 @@ body {
     opacity: 0.4;
   }
 }
+
+/* ---------- Christmas season (1–25 Dec, see ChristmasTheme.js) ---------- */
+.xmas-bulb {
+  display: block;
+  width: 9px;
+  height: 13px;
+  margin-top: 5px;
+  border-radius: 50% 50% 50% 50% / 40% 40% 60% 60%;
+  background: var(--bulb);
+  box-shadow: 0 0 10px 2px var(--bulb);
+  animation: twinkle 1.8s ease-in-out infinite;
+}
+.xmas-bulb::before {
+  content: '';
+  display: block;
+  width: 5px;
+  height: 4px;
+  margin: -3px auto 0;
+  border-radius: 1px;
+  background: #2A1A12;
+}
+
+@keyframes twinkle {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.35; box-shadow: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .xmas-bulb {
+    animation: none;
+  }
+}

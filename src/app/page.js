@@ -8,6 +8,7 @@ import Reviews from "../components/Reviews";
 import Booking from "../components/Booking";
 import Footer from "../components/Footer";
 import WhatsAppButton from "../components/WhatsAppButton";
+import ChristmasTheme from "../components/ChristmasTheme";
 import { siteUrl, siteName, siteDescription } from "../lib/site";
 
 // Structured data so Google can show the business (hours, phone, location)
@@ -93,6 +94,9 @@ export default function Home() {
 
       {/* 4. Floating WhatsApp shortcut */}
       <WhatsAppButton />
+
+      {/* 5. Seasonal: snow, lights and greeting, 1–25 December only */}
+      <ChristmasTheme />
     </div>
   );
 }
