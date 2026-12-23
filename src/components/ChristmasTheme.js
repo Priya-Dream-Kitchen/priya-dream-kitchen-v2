@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
+import { useOfferActive } from '../lib/offer';
 
 const noopSubscribe = () => () => {};
 
@@ -301,13 +302,16 @@ export default function ChristmasTheme() {
   // (the server snapshot is always "off", so the prerendered HTML stays theme-free)
   const active = useSyncExternalStore(noopSubscribe, isChristmasSeason, () => false);
 
+  const offerActive = useOfferActive();
+
   if (!active) return null;
 
   return (
     <>
       <FestiveLights />
       <Snowfall />
-      <Greeting />
+      {/* The offer pop-up takes the greeting's place while it runs */}
+      {!offerActive && <Greeting />}
     </>
   );
 }

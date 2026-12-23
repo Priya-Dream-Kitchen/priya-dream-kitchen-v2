@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import Image from 'next/image';
 import Ornament from './Ornament';
+import { isOfferActive } from '../lib/offer';
 
 export default function Booking() {
   const [formData, setFormData] = useState({
@@ -93,7 +94,8 @@ export default function Booking() {
       setIsSubmitting(false);
       setIsSuccess(true);
 
-      const message = `Booking Details:\nName: ${formData.name}\nEmail: ${formData.email}\nPhone: ${formData.phone}\nDate: ${formData.date}\nTime Slot: ${formData.time}\nGuests: ${formData.guests}`;
+      const offerLine = isOfferActive() ? '\nOffer: Christmas special, free beers for every adult' : '';
+      const message = `Booking Details:\nName: ${formData.name}\nEmail: ${formData.email}\nPhone: ${formData.phone}\nDate: ${formData.date}\nTime Slot: ${formData.time}\nGuests: ${formData.guests}${offerLine}`;
       const phoneNumber = '+94742417308';
       const whatsappLink = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`;
 

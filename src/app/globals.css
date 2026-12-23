@@ -322,3 +322,21 @@ body {
     animation: none;
   }
 }
+
+/* Christmas offer pop-up (see ChristmasOffer.js) */
+@custom-variant short (@media (max-height: 560px));
+
+.offer-popup::backdrop {
+  background: rgba(20, 10, 6, 0.72);
+}
+.offer-popup[open] {
+  animation: rise 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+html:has(.offer-popup[open]) {
+  overflow: hidden;
+}
+@media (prefers-reduced-motion: reduce) {
+  .offer-popup[open] {
+    animation: none;
+  }
+}
