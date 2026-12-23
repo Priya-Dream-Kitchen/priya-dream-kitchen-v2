@@ -1,5 +1,6 @@
 import Navbar from "../components/Navbar";
 import Hero from "../components/Hero";
+import ChristmasOffer from "../components/ChristmasOffer";
 import About from "../components/About";
 import Services from "../components/Services";
 import Gallery from "../components/Gallery";
@@ -69,6 +70,9 @@ export default function Home() {
       <main className="flex-grow">
         {/* Hero Banner Section */}
         <Hero />
+
+        {/* Christmas offer and pop-up, until 25 December 2026, 11 PM */}
+        <ChristmasOffer />
 
         {/* Story Section */}
         <About />
